@@ -10,16 +10,24 @@ O LeiloesTDSat é um sistema desktop desenvolvido em Java para auxiliar nas roti
 - Listagem de produtos cadastrados.
 - Venda de produtos por meio do ID.
 - Atualização automática do status para "Vendido".
-- Consulta dos produtos vendidos.
+- Prevenção de nova venda de produtos já vendidos.
+- Consulta dos produtos vendidos em tela específica.
+- Navegação entre as telas de listagem e consulta de vendas.
 - Integração com banco de dados MySQL.
 
 ## Configuração do banco de dados
 
 1. Instale e inicie o MySQL Server.
 2. Abra o MySQL Workbench.
-3. Importe o arquivo `database/uc11.sql`.
+3. Para uma instalação inicial, execute o script `database/uc11.sql`.
 4. A conexão utiliza o arquivo externo `db.properties`, conforme o modelo `db.properties.example`.
-5. Mantenha as credenciais de acesso ao banco fora do repositório público.
+5. O arquivo de configuração deve estar localizado em:
+
+   `%USERPROFILE%\.leiloes-tdsat\db.properties`
+
+6. Mantenha as credenciais de acesso ao banco fora do repositório público.
+
+**Atenção:** o script `database/uc11.sql` contém o comando `DROP TABLE IF EXISTS produtos`, que remove a tabela existente antes de recriá-la. Portanto, utilize-o somente na instalação inicial ou após realizar backup dos dados. Não execute novamente em um banco que contenha informações que deseja preservar.
 
 ## Tecnologias utilizadas
 
