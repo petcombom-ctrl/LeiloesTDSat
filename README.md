@@ -29,6 +29,12 @@ O LeiloesTDSat é um sistema desktop desenvolvido em Java para auxiliar nas roti
 
 **Atenção:** o script `database/uc11.sql` contém o comando `DROP TABLE IF EXISTS produtos`, que remove a tabela existente antes de recriá-la. Portanto, utilize-o somente na instalação inicial ou após realizar backup dos dados. Não execute novamente em um banco que contenha informações que deseja preservar.
 
+### Dados utilizados na demonstração
+
+O banco de dados MySQL armazena os produtos cadastrados e as alterações realizadas durante a utilização do sistema, incluindo a atualização do status dos produtos vendidos.
+
+Para a demonstração das funcionalidades, o arquivo prfeserva os registros atuais do banco de dados, permitindo verificar produtos com status "A Venda" e "Vendido".
+
 ## Tecnologias utilizadas
 
 - Java
@@ -53,4 +59,4 @@ Abra o projeto no Apache NetBeans, confirme a configuração do JDK e do banco d
 
 ## Repositório
 
-https://github.com/petcombom-ctrl/LeiloesTDSat
+[https://github.com/petcombom-ctrl/LeiloesTDSat](https://github.com/petcombom-ctrl/LeiloesTDSat)
