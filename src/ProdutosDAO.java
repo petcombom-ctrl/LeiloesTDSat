@@ -73,4 +73,82 @@ public class ProdutosDAO {
 
         return listagem;
     }
+    
+public boolean venderProduto(int id) {
+
+    String sql = "UPDATE produtos SET status = ? "
+               + "WHERE id = ? AND status <> ?";
+
+    try {
+        Connection conn = new conectaDAO().connectDB();
+
+        if (conn == null) {
+            return false;
+        }
+
+        try (conn;
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            prep.setString(3, "Vendido");
+
+            return prep.executeUpdate() > 0;
+        }
+
+    } catch (SQLException erro) {
+        JOptionPane.showMessageDialog(
+                null,
+                "Erro ao vender produto: " + erro.getMessage()
+        );
+
+        return false;
+    }
+    }
+
+public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+
+    ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+
+    String sql = "SELECT id, nome, valor, status "
+               + "FROM produtos WHERE status = ? ORDER BY id";
+
+    try {
+        Connection conn = new conectaDAO().connectDB();
+
+        if (conn == null) {
+            return vendidos;
+        }
+
+        try (conn;
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+
+            prep.setString(1, "Vendido");
+
+            try (ResultSet resultado = prep.executeQuery()) {
+
+                while (resultado.next()) {
+
+                    ProdutosDTO produto = new ProdutosDTO();
+
+                    produto.setId(resultado.getInt("id"));
+                    produto.setNome(resultado.getString("nome"));
+                    produto.setValor(resultado.getInt("valor"));
+                    produto.setStatus(resultado.getString("status"));
+
+                    vendidos.add(produto);
+                }
+            }
+        }
+
+    } catch (SQLException erro) {
+        JOptionPane.showMessageDialog(
+                null,
+                "Erro ao listar produtos vendidos: " + erro.getMessage()
+        );
+    }
+
+    return vendidos;
+}
+
 }
