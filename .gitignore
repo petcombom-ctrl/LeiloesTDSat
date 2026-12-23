@@ -11,3 +11,5 @@
 # Arquivos temporários
 *.tmp
 *.log
+# Arquivos privados de configuração
+db.properties
